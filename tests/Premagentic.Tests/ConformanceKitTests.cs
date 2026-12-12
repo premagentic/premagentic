@@ -60,11 +60,15 @@ public sealed class ConformanceKitTests
         var reads = new List<SourceRead>();
         await foreach (var read in source.ReadThroughAsync(ReaderRegistry.BuiltIn)) reads.Add(read);
 
-        Assert.Equal("yard/a.md", source.Held);
-        var failure = Assert.Single(reads, r => r.Failure is not null).Failure!;
-        Assert.Equal("yard/a.md", failure.Path);
+        // The source does not sort, so which file a file system lists first is its own
+        // choice: the first read is held, and the other passes through.
+        Assert.Equal(2, reads.Count);
+        var failure = Assert.IsType<SourceFailure>(reads[0].Failure);
+        Assert.Equal(failure.Path, source.Held);
         Assert.Contains(OneUnreadableItem.Reason, failure.Reason);
-        Assert.Equal("yard/b.md", Assert.Single(reads, r => r.Document is not null).Document!.Path);
+        var passed = Assert.Single(reads, r => r.Document is not null).Document!.Path;
+        Assert.Equal(new[] { "yard/a.md", "yard/b.md" },
+            new[] { failure.Path, passed }.Order(StringComparer.Ordinal));
     }
 
     [Fact]
