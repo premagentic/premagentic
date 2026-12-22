@@ -12,7 +12,7 @@
     <PackageReference Include="Microsoft.ML.Tokenizers" Version="2.0.0" />
     <PackageReference Include="Npgsql" Version="10.0.3" />
     <PackageReference Include="System.Numerics.Tensors" Version="10.0.12" />
-    <PackageReference Include="YamlDotNet" Version="18.1.0" />
+    <PackageReference Include="YamlDotNet" Version="18.1.2" />
   </ItemGroup>
 
   <!-- Migrations ship inside the assembly, so a running build can never meet a
